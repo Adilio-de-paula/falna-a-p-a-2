@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>meu primeiro portifolio simplis </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #28058a;
+            background: linear-gradient(135deg, #040018 0%, #36316d 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+      
+
+        .profile-img img {
+            width: 150%;
+            height: 150%;
+            object-fit: cover;
+            border-radius: 60%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #d1bee7;
+            margin-bottom: 20px;
+            
+
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(5, 110, 22, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #0a27a7, #dbdadd);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            transform: scale(1.05);
+        }
+
+        .skill-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.3);
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress {
+            height: 100%;
+            background: white;
+            border-radius: 3px;
+            transition: width 2s ease;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, #0925a0, #eae8ec);
+            color: white;
+            padding: 20px;
+        }
+
+        .project-body {
+            padding: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #010518, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s ease;
+            margin: 10px 10px 0 0;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #06187c, #e8f0ff);
+            border-radius: 10px;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: rgb(44, 9, 196);
+            font-weight: bold;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+                
+
+
+            }
+            
+            .section {
+                padding: 20px;
+                color: #0822b1;
+                
+                
+            }
+        }
+
+        img{
+            width: 22%;
+            height: 22%;
+            border-radius: 50%;
+            margin-bottom: 20px;
+         
+            
+           }
+            
+
+           
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header style="background: #010829;">
+            <img src="img/20250506_085531.JPG" alt="foto do perfil">
+            <div class="profile-img floating">
+             <h1 class="nome">Oi mim chamo <b>Adilio de Paula Aguiar</b></h1>  
+        
+    
+            <p class="subtitle">Desenvolvedor front-end & Estudante de Inteligência Artificial</p>
+            <p style="color: #d6bcf7;">Apaixonado por tecnologia e sempre em busca de novos conhecimentos</p>
+        </header>
+
+        <section class="section">
+            <h2> Sobre Mim 👨🏻</h2>
+            <p>Sou um desenvolvedor front-end em crescimento com conhecimentos sólidos em tecnologias web fundamentais. Atualmente, estou me dedicando intensivamente aos estudos de programador com Inteligência Artificial, explorando as possibilidades infinitas que essa área oferece. Acredito no poder da tecnologia para transformar o mundo e estou sempre em busca de novos desafios e aprendizados.</p>
+        </section>
+
+        <section class="section">
+            <h2>💻 Habilidades Técnicas</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>HTML5</h3>
+                    <p>Estruturação semântica</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 85%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>CSS3</h3>
+                    <p>Layouts responsivos</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 80%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>JavaScript</h3>
+                    <p>Interatividade dinâmica</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 70%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Frameworks</h3>
+                    <p>Desenvolvimento ágil</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 60%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Inteligência Artificial</h3>
+                    <p>Estudos dedicados</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 55%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>👨🏻‍💻 Estudos Atuais</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>🤖 Inteligência Artificial</h3>
+                    </div>
+                    <div class="project-body">
+                        <p>Estudando Machine Learning, Deep Learning e suas aplicações práticas. Focando em Python, TensorFlow e algoritmos de aprendizado.</p>
+                        <div style="margin-top: 15px;"> 5px; font-size: 0.9em; margin: 5px;">Python</span>
+                            <span style="background: #e8f5e8; padding: 5px 10px; border-radius: 15px; font-size: 0.9em; margin: 5px;">TensorFlow</span>
+                            <span style="background: #fff3e0; padding: 5px 10px; border-radius: 15px; font-size: 0.9em; margin: 5px;">Pandas</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>🌐 Desenvolvimento Web</h3>
+                    </div>
+                    <div class="project-body">
+                        <p>Aperfeiçoando conhecimentos em desenvolvimento frontend e explorando novas tecnologias e frameworks modernos.</p>
+                        <div style="margin-top: 15px;">
+                            <span style="background: #e3f2fd; padding: 5px 10px; border-radius: 15px; font-size: 0.9em; margin: 5px;">React</span>
+                            <span style="background: #e8f5e8; padding: 5px 10px; border-radius: 15px; font-size: 0.9em; margin: 5px;">Vue.js</span>
+                            <span style="background: #fff3e0; padding: 5px 10px; border-radius: 15px; font-size: 0.9em; margin: 5px;">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>📞 Contato</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon" style="background: #25D366;">📧@</div>
+                    <div>
+                        <strong>Email</strong><br>
+                        <a href="prog.stud128900@gmail.com" style="text-decoration: none; color: #333;">adilio@email.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon" style="background: #25D366;">📱📞</div>
+                    <div>
+                        <strong>WhatsApp</strong><br>
+                        <a href="https://wa.me/55 99-992044725" target="_blank" style="text-decoration: none; color: #333;">(55)99-992044725</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon" style="background: #bac7ce;">💼🤵🏻‍♂️</div>
+                    <div>
+                        <strong>LinkedIn</strong><br>
+                        <a href="https://www.linkedin.com/public-profile/settings?trk=d_flagship3_profile_self_view_public_profile&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BEB4m3dcyQcy4WXw7%2Fzmmeg%3D%3D" target="_blank" style="text-decoration: none; color:#333;">linkedin.com/in/adilio</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon" style="background: #333;">⚡🐱</div>
+                    <div>
+                        <strong>GitHub</strong><br>
+                        <a href="https://github.com/Adilio-de-paula/Adiliodepaula.git" target="_blank" style="text-decoration: none; color: #333;">github.com/adilio</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon" style="background: #1877F2;">📘🪪</div>
+                    <div>
+                        <strong>Facebook</strong><br>
+                        <a href="https://facebook.com/adiliod Paula Aguir Aguiar" target="_blank" style="text-decoration: none; color: #333;">facebook.com/adilio</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon" style="background: linear-gradient(45deg, #833AB4, #C13584, #E1306C, #FD1D1D, #F77737);">📷🤵🏻‍♂️</div>
+                    <div>
+                        <strong>Instagram</strong><br>
+                        <a href="https://instagram.com/adiliod paula aguiar aguiar" target="_blank" style="text-decoration: none; color: #333;">@adilio</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Animação das barras de progresso
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBars = document.querySelectorAll('.progress');
+            
+            const animateProgress = () => {
+                progressBars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 500);
+                });
+            };
+            
+            // Animar ao carregar a página
+            setTimeout(animateProgress, 1000);
+        });
+
+        // Efeito de hover interativo nos cards
+        document.querySelectorAll('.skill-card, .project-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05) rotateY(5deg)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotateY(0deg)';
+            });
+        });
+
+        // Scroll suave para seções
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
